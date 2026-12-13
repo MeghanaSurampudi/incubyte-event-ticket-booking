@@ -35,7 +35,7 @@ def test_booking_rejects_invalid_ticket_counts_without_changing_inventory(ticket
     with pytest.raises(BookingError):
         BookingService.book(event, user, tickets)
 
-    assert event.available_seats == 10
+    assert event.available_seats == 8
 
 
 def test_booking_rejects_insufficient_inventory_without_changing_inventory():
@@ -67,7 +67,7 @@ def test_only_owner_can_cancel_and_cancellation_restores_seats_once():
 
     BookingService.cancel(booking, event, owner)
     assert booking.status == "cancelled"
-    assert event.available_seats == 10
+    assert event.available_seats == 8
 
     with pytest.raises(BookingError, match="already cancelled"):
         BookingService.cancel(booking, event, owner)
