@@ -1,0 +1,1 @@
+Add screenshots captured from the locally running, verified application. Include the event discovery page, booking history, and admin event management. Do not use mockups as proof of a running application.
