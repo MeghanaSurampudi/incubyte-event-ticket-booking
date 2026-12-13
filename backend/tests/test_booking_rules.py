@@ -69,7 +69,7 @@ def test_only_owner_can_cancel_and_cancellation_restores_seats_once():
     assert booking.status == "cancelled"
     assert event.available_seats == 8
 
-    with pytest.raises(BookingError, match="already cancelled"):
+    with pytest.raises(BookingError, match="already been cancelled"):
         BookingService.cancel(booking, event, owner)
 
     assert event.available_seats == 8
