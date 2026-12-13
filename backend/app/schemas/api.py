@@ -13,6 +13,10 @@ class UserOut(BaseModel):
     role: str
     model_config = ConfigDict(from_attributes=True)
 
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+
 class TokenOut(BaseModel):
     access_token: str
     token_type: str = "bearer"
@@ -26,7 +30,7 @@ class EventCreate(BaseModel):
     category: str = Field(min_length=2, max_length=50)
     starts_at: datetime
     ticket_price: float = Field(ge=0)
-    total_seats: int = Field(ge=1)
+    total_seats: int = Field(ge=1, strict=True)
     image_url: str | None = None
 
 class EventUpdate(BaseModel):
@@ -54,7 +58,7 @@ class EventOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class TicketRequest(BaseModel):
-    tickets: int = Field(ge=1)
+    tickets: int = Field(ge=1, strict=True)
 
 class SeatRequest(BaseModel):
     seats: int = Field(ge=1)
